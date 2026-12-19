@@ -4,7 +4,7 @@ description: "Python conventions: typing, async, configuration, identity and log
 ---
 # Python
 
-- Python 3.13, dependencies in `pyproject.toml`, managed with `uv`. Ruff for lint and format.
+- Python 3.15, dependencies in `pyproject.toml`, managed with `uv`. Ruff for lint and format.
 - Type hints on every signature; Pydantic models at boundaries; no bare `except`.
 - Async for I/O. In async code use `azure.identity.aio.DefaultAzureCredential`.
 - Configuration via `pydantic-settings` from environment variables; document each one in

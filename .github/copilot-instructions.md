@@ -29,7 +29,7 @@ accepted decision in `docs/`, stop and say so instead of improvising.
 - Bicep with pinned Azure Verified Modules (AVM); deployment stacks per layer; azd for the
   platform team. Microsoft Graph and Entra changes are scripts, not Bicep.
 - GitHub Actions with OIDC, no stored credentials.
-- Python 3.13 with `uv` and Ruff for scripts and agent templates.
+- Python 3.15 with `uv` and Ruff for scripts and agent templates.
 
 ## Validate
 
