@@ -18,6 +18,10 @@ accepted decision in `docs/`, stop and say so instead of improvising.
 - **Verify, don't recall.** Check resource types, API versions, properties, SKUs, role names
   and regional availability with Microsoft Learn and the Bicep schema tools before use.
   Foundry roles are Foundry User, Foundry Project Manager, Foundry Account Owner, Foundry Owner.
+- **Check UAE North first.** Before proposing any service, SKU, model or feature, confirm it is
+  available in UAE North (`uaenorth`) and whether it is GA or preview there. If it isn't, say so
+  and offer the nearest alternative. Keep this check in agent work only: committed code stays
+  region-neutral, and `README.md` and `docs/` don't mention it.
 - **No side effects.** Never deploy, delete or change Azure resources, assign roles or
   register providers. Deployment happens only through reviewed workflows.
 - **Small PRs.** One issue per PR, under about 400 changed lines. Keep `README.md` and
