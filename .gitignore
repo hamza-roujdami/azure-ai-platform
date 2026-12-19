@@ -1,0 +1,21 @@
+# Local environment configuration and source material
+config/*.json
+!config/*.schema.json
+!config/*.example.json
+docs/customer/
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+
+# Build output
+node_modules/
+
+# OS and editor
+.DS_Store
+*.swp

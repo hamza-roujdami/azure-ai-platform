@@ -1,0 +1,42 @@
+# Prepares the environment for the GitHub Copilot cloud agent.
+# The job must be named "copilot-setup-steps".
+#
+# MCP servers are configured in repository Settings > Copilot > MCP servers:
+# {
+#   "mcpServers": {
+#     "microsoft-learn": { "type": "http", "url": "https://learn.microsoft.com/api/mcp", "tools": ["*"] },
+#     "azure": {
+#       "type": "local", "command": "npx",
+#       "args": ["-y", "@azure/mcp@4.0.0-beta.14", "server", "start"],
+#       "tools": ["bicepschema", "get_azure_bestpractices", "documentation", "wellarchitectedframework"]
+#     }
+#   }
+# }
+name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+permissions:
+  contents: read
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Bicep CLI
+        run: |
+          az bicep install
+          az bicep version
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.13"
