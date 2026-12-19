@@ -1,38 +1,53 @@
-# Azure Agent Launchpad
+# Azure AI Platform Launchpad
 
-A ready-to-deploy accelerator that gives organisations a private, governed AI platform on
-Azure, and gives AI teams self-service environments to build apps and agents on it.
+AI teams want to move from idea to working agent in days, not months. Security, platform and
+finance teams need every model call governed, every network path private and every cost
+attributable. Azure AI Platform Launchpad gives organisations both: a deployable reference
+for an enterprise-ready AI platform on Azure, with one-click environments for AI teams.
 
-> **Status: early design.** Nothing here is deployable yet. The current stage, open decisions
-> and next steps are in [`docs/architecture/status.md`](docs/architecture/status.md).
+The platform team deploys a private, governed foundation and one central AI gateway. AI teams
+then request an environment, either a shared sandbox to prototype in minutes or a dedicated
+project for production-bound work, and build apps and agents with Microsoft Foundry, without
+handling keys, networks or infrastructure.
 
 ## What it covers
 
-The accelerator is planned as layers that can be adopted separately:
-
-| Layer | Purpose | Main Azure services |
+| Area | What it provides | Main Azure services |
 |---|---|---|
-| **Landing zone** | Networking, identity, governance and shared monitoring for AI workloads | Virtual network, private endpoints, Entra ID, Azure Policy, Log Analytics |
-| **AI platform** | Model and agent hosting for teams | Microsoft Foundry, Azure AI Search, Cosmos DB, Key Vault |
-| **AI gateway** | One controlled entry point for models and agents: routing, quotas, auth and logging | Azure API Management |
-| **Agent workloads** | Agent templates built with the Microsoft Agent Framework | Microsoft Agent Framework (Python), Foundry hosted agents, Container Apps |
+| **Platform foundation** | Hub-and-spoke network, firewall egress, private DNS, VPN access, shared monitoring, container registry and CI runners | Virtual Network, Azure Firewall, VPN Gateway, DNS Private Resolver, Private DNS, Log Analytics, Container Registry |
+| **AI gateway** | One governed front door for models, APIs and MCP servers: identity, token limits, content safety and usage per team | API Management, Microsoft Foundry (models), Azure AI Content Safety, Application Insights |
+| **AI apps: shared sandbox** | A Foundry project per team in a shared environment, with scoped data access and time-limited access | Microsoft Foundry, Container Apps, Cosmos DB, Azure AI Search, Storage, Entra ID access packages |
+| **AI apps: dedicated project** | A full, isolated environment per project, with its own network, data and compute | Microsoft Foundry, Container Apps, Cosmos DB, Azure AI Search, Storage, App Configuration, Key Vault |
+| **Vending** | Request, approve, provision, onboard and expire environments from one workflow | Deployment stacks, Entra ID, API Management workspaces |
+| **Developer toolchain** | Optional repo, keyless pipeline and evaluation gate for app and agent code, on GitHub or Azure DevOps | GitHub Actions, Azure DevOps, Managed DevOps Pools |
 
-Design principles, from the repo rules:
+## Design principles
 
 - **Private and keyless by default.** Public network access off, private endpoints, Entra ID
   only, managed identities. No keys or secrets in code, parameters or logs.
-- **Least privilege.** Role assignments are scoped to the resource they need.
+- **One gateway for models.** Apps and agents reach models through the AI gateway, so limits,
+  safety and usage apply consistently.
+- **Least privilege.** Role assignments are scoped to the resource they need. Developers deploy
+  app and agent code, never infrastructure.
 - **Tenant-neutral.** No tenant, subscription, resource or principal IDs, emails, domains or
   region literals in committed files. Values come from parameters or `config/`.
-- **Reviewed deployments only.** Deployment runs through reviewed GitHub Actions workflows
-  with OIDC and no stored credentials.
+- **Reviewed deployments only.** Deployment runs through reviewed workflows with OIDC and no
+  stored credentials.
+
+## Architecture
+
+[![Azure AI Platform Launchpad target solution design](docs/architecture/target-solution-design.png)](docs/architecture/target-solution-design.png)
+
+The reference uses three subscriptions: **platform** (shared foundation), **AI gateway**
+(models, APIs and MCP) and **AI apps** (the shared sandbox and dedicated projects). The
+vending workflow on the right turns an approved request into a ready environment.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `docs/` | Architecture, decisions, status and handover material. See [`docs/README.md`](docs/README.md). |
-| `.github/` | Copilot instructions, scoped instruction files, the coding-agent setup workflow and issue templates. |
+| `docs/` | Architecture, decisions and handover material. See [`docs/README.md`](docs/README.md). |
+| `.github/` | Workflows and issue templates. |
 | `infra/` | Bicep modules, with pinned Azure Verified Modules. *(Added when infrastructure work starts.)* |
 | `app/` or `templates/` | Python agent templates. *(Added when agent work starts.)* |
 
@@ -53,20 +68,9 @@ uvx ruff check .                        # Python lint
 uvx ruff format --check .               # Python formatting
 ```
 
-## Working in this repo
-
-- Copilot (VS Code or the cloud coding agent) reads
-  [`.github/copilot-instructions.md`](.github/copilot-instructions.md) and the scoped files
-  in `.github/instructions/`.
-- Changes go through small pull requests of about 400 changed lines or fewer, each tied to
-  one task in the issue tracker (see the **Task** issue template).
-- Keep this README and `docs/` in sync with each change. Record design decisions as ADRs in
-  `docs/architecture/`.
-
 ## Documentation
 
 - [`docs/README.md`](docs/README.md): how the documentation is organised.
-- [`docs/architecture/status.md`](docs/architecture/status.md): the current stage and next steps.
 
 ## License
 
