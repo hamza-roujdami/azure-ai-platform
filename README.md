@@ -1,5 +1,10 @@
 # Azure AI Platform Launchpad
 
+> [!IMPORTANT]
+> This is a community project, not an official Microsoft product, and it isn't supported by
+> Microsoft. It's provided as is, without warranty. Review and test it before you use it in your
+> own environment.
+
 AI teams want to move from idea to working agent in days, not months. Security, platform and
 finance teams need every model call governed, every network path private and every cost
 attributable. Azure AI Platform Launchpad gives organisations both: a deployable reference
