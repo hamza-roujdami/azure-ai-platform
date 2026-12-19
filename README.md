@@ -18,8 +18,8 @@ handling keys, networks or infrastructure.
 | **AI gateway** | One governed front door for models, APIs and MCP servers: identity, token limits, content safety and usage per team | API Management, Microsoft Foundry (models), Azure AI Content Safety, Application Insights |
 | **AI apps: shared sandbox** | A Foundry project per team in a shared environment, with scoped data access and time-limited access | Microsoft Foundry, Container Apps, Cosmos DB, Azure AI Search, Storage, Entra ID access packages |
 | **AI apps: dedicated project** | A full, isolated environment per project, with its own network, data and compute | Microsoft Foundry, Container Apps, Cosmos DB, Azure AI Search, Storage, App Configuration, Key Vault |
-| **Vending** | Request, approve, provision, onboard and expire environments from one workflow | Deployment stacks, Entra ID, API Management workspaces |
-| **Developer toolchain** | Optional repo, keyless pipeline and evaluation gate for app and agent code, on GitHub or Azure DevOps | GitHub Actions, Azure DevOps, Managed DevOps Pools |
+| **Vending** | Request, approve, provision, onboard and expire environments, callable from any pipeline or the command line | Deployment stacks, Entra ID, API Management workspaces |
+| **Toolchain integration** | Plug in your own CI/CD (GitHub, Azure DevOps or other): a keyless deploy identity per environment and a private network path for your build agents. The toolchain itself isn't part of the accelerator. | Managed identities with workload identity federation, Container Registry |
 
 ## Design principles
 
