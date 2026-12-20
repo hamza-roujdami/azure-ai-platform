@@ -55,7 +55,18 @@ them in `README.md` or `docs/`; just build to them.
 - **Tools built for agents.** Few, purpose-built tools with clear names and descriptions,
   concise high-signal responses, and pagination or truncation for large results.
 - **Measure before changing.** Pair agent changes with an evaluation dataset and run it
-  before and after.
+  before and after. Use realistic tasks with deterministic checks where possible, run each
+  task in a clean, isolated environment, grade the end state, and repeat trials to measure
+  consistency, not one lucky run.
+- **Trace without content.** Correlate caller, agent, session, model and tool calls, tokens,
+  latency and errors across gateway and app (keep gateway and provider request IDs). Don't
+  log prompts, responses or tool payloads by default.
+- **State outside the runtime.** Agents persist conversation state, artifacts and memory in
+  durable stores, not on local disk, so sessions survive restarts and scale-in.
+- **Roll out without breaking sessions.** Run old and new agent revisions side by side and
+  shift new sessions gradually; let running sessions finish.
+- **Keep context lean.** Retrieve data just in time instead of loading everything, and load
+  large tool catalogs on demand.
 
 ## Stack
 
