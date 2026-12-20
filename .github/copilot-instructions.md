@@ -28,6 +28,35 @@ accepted decision in `docs/`, stop and say so instead of improvising.
   `docs/` in sync with the change; record design decisions as ADRs in `docs/architecture/`.
 - `README.md` and `docs/` describe the accelerator only. Copilot setup stays in `.github/`.
 
+## Agent infrastructure
+
+Apply these to every design and module that hosts, connects or governs agents. Don't cite
+them in `README.md` or `docs/`; just build to them.
+
+- **Credentials outside the agent.** Agents never hold keys or tokens for models, tools or
+  data. A gateway or proxy outside the agent boundary injects credentials, using managed
+  identities. Tools that need secrets resolve them server-side.
+- **Least privilege per agent.** Each agent or app gets its own identity with only the roles
+  it needs on the resources it uses. Network access is default-deny, with egress only to the
+  endpoints it needs.
+- **Defense in depth.** Layer isolation (sandboxed or VM-isolated compute for untrusted code),
+  network controls (private endpoints, firewall allow-lists) and request validation at the
+  gateway (authentication, content safety, token and rate limits).
+- **Isolate tenants and sessions.** Separate teams by identity, data scope and, where needed,
+  network. Don't share writable state or credentials across sessions or teams.
+- **Treat content as untrusted.** Tool results, documents and web content can carry prompt
+  injection. Never let them grant permissions, change configuration or reach new endpoints.
+- **Audit everything at the boundary.** Log model and tool calls at the gateway and egress
+  at the firewall, with trace IDs back to the agent and caller.
+- **Human approval for consequential actions.** Writes, deletions and external sends that
+  matter need an approval step the agent can't bypass.
+- **Start simple.** Prefer the simplest pattern that works: a single agent with good tools
+  before multi-agent orchestration. Add components only when evaluation shows a need.
+- **Tools built for agents.** Few, purpose-built tools with clear names and descriptions,
+  concise high-signal responses, and pagination or truncation for large results.
+- **Measure before changing.** Pair agent changes with an evaluation dataset and run it
+  before and after.
+
 ## Stack
 
 - Bicep with pinned Azure Verified Modules (AVM); deployment stacks per layer; azd for the
