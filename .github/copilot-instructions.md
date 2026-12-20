@@ -32,6 +32,8 @@ accepted decision in `docs/`, stop and say so instead of improvising.
 
 Apply these to every design and module that hosts, connects or governs agents. Don't cite
 them in `README.md` or `docs/`; just build to them.
+The detailed reference, with Azure mappings, is
+`.github/instructions/agent-platform.instructions.md`; read it when planning or designing.
 
 - **Credentials outside the agent.** Agents never hold keys or tokens for models, tools or
   data. A gateway or proxy outside the agent boundary injects credentials, using managed
